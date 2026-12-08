@@ -1,0 +1,21 @@
+{
+  "name": "museum-valbrune",
+  "version": "1.0.0",
+  "description": "<p align=\"center\">   <picture>     <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/Logo-diginamic-color-blk.png\">     <img src=\"assets/Logo-diginamic-color.svg\" alt=\"Diginamic Formation\" width=\"358\">   </picture> </p>",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Saymone21/museum-valbrune-projet2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Saymone21/museum-valbrune-projet2/issues"
+  },
+  "homepage": "https://github.com/Saymone21/museum-valbrune-projet2#readme"
+}

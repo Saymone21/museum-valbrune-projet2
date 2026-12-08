@@ -5,3 +5,5 @@
 // Exemple :
 // import { initBandeau } from "./bandeau.js";
 // initBandeau();
+
+import {initBandeau} from "./bandeau.js";
