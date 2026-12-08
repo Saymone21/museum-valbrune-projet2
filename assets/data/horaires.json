@@ -1,0 +1,46 @@
+{
+  "_description": "Horaires d'ouverture du Muséum. semaine[0] = dimanche, comme Date.getDay(). null = fermé.",
+  "semaine": [
+    {
+      "jour": "dimanche",
+      "ouverture": "10:00",
+      "fermeture": "19:00"
+    },
+    {
+      "jour": "lundi",
+      "ouverture": null,
+      "fermeture": null
+    },
+    {
+      "jour": "mardi",
+      "ouverture": "10:00",
+      "fermeture": "18:00"
+    },
+    {
+      "jour": "mercredi",
+      "ouverture": "10:00",
+      "fermeture": "18:00"
+    },
+    {
+      "jour": "jeudi",
+      "ouverture": "10:00",
+      "fermeture": "18:00"
+    },
+    {
+      "jour": "vendredi",
+      "ouverture": "10:00",
+      "fermeture": "18:00"
+    },
+    {
+      "jour": "samedi",
+      "ouverture": "10:00",
+      "fermeture": "19:00"
+    }
+  ],
+  "derniereEntreeMinutes": 45,
+  "fermeturesAnnuelles": [
+    "01-01",
+    "05-01",
+    "12-25"
+  ]
+}

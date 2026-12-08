@@ -1,0 +1,122 @@
+[
+  {
+    "id": "evt-01",
+    "date": "2026-12-02T14:00",
+    "titre": "Inauguration de \"Plumes de rivière\"",
+    "type": "Inauguration",
+    "public": "tout-public",
+    "age": "Tout âge",
+    "tarif": "Gratuit",
+    "reservation": false
+  },
+  {
+    "id": "evt-02",
+    "date": "2026-12-09T14:30",
+    "titre": "Atelier \"Petits paléontologues\"",
+    "type": "Atelier",
+    "public": "enfants",
+    "age": "6-10 ans",
+    "tarif": "5 €",
+    "reservation": true
+  },
+  {
+    "id": "evt-03",
+    "date": "2026-12-12T10:30",
+    "titre": "Visite en langue des signes (LSF)",
+    "type": "Visite guidée",
+    "public": "tout-public",
+    "age": "Tout âge",
+    "tarif": "Inclus dans le billet",
+    "reservation": true
+  },
+  {
+    "id": "evt-04",
+    "date": "2026-12-16T14:30",
+    "titre": "Atelier \"Empreintes et moulages\"",
+    "type": "Atelier",
+    "public": "enfants",
+    "age": "8-12 ans",
+    "tarif": "5 €",
+    "reservation": true
+  },
+  {
+    "id": "evt-05",
+    "date": "2026-12-17T18:30",
+    "titre": "Conférence \"Pourquoi les minéraux brillent-ils ?\"",
+    "type": "Conférence",
+    "public": "adultes",
+    "age": "Adultes",
+    "tarif": "Gratuit",
+    "reservation": false
+  },
+  {
+    "id": "evt-06",
+    "date": "2027-01-07T18:00",
+    "titre": "Nocturne \"Les réserves à la lampe torche\"",
+    "type": "Nocturne",
+    "public": "adultes",
+    "age": "Adultes",
+    "tarif": "Gratuit sur réservation",
+    "reservation": true
+  },
+  {
+    "id": "evt-07",
+    "date": "2027-01-20T14:30",
+    "titre": "Atelier \"Dessiner les oiseaux\"",
+    "type": "Atelier",
+    "public": "enfants",
+    "age": "7-12 ans",
+    "tarif": "5 €",
+    "reservation": true
+  },
+  {
+    "id": "evt-08",
+    "date": "2027-01-30T15:00",
+    "titre": "Visite guidée \"Les Géants du Jurassique\"",
+    "type": "Visite guidée",
+    "public": "tout-public",
+    "age": "Tout âge",
+    "tarif": "Inclus dans le billet",
+    "reservation": false
+  },
+  {
+    "id": "evt-09",
+    "date": "2027-02-04T18:00",
+    "titre": "Nocturne \"Chants d'oiseaux à la tombée du jour\"",
+    "type": "Nocturne",
+    "public": "adultes",
+    "age": "Adultes",
+    "tarif": "Gratuit sur réservation",
+    "reservation": true
+  },
+  {
+    "id": "evt-10",
+    "date": "2027-02-17T14:30",
+    "titre": "Atelier \"Cristaux de sel\"",
+    "type": "Atelier",
+    "public": "enfants",
+    "age": "6-10 ans",
+    "tarif": "5 €",
+    "reservation": true
+  },
+  {
+    "id": "evt-11",
+    "date": "2027-02-27T15:00",
+    "titre": "Dernière visite guidée de \"Lumières du sous-sol\"",
+    "type": "Visite guidée",
+    "public": "tout-public",
+    "age": "Tout âge",
+    "tarif": "Inclus dans le billet",
+    "reservation": false
+  },
+  {
+    "id": "evt-12",
+    "date": "2027-03-10T14:30",
+    "titre": "Atelier \"Graines et semis\"",
+    "type": "Atelier",
+    "public": "enfants",
+    "age": "5-8 ans",
+    "tarif": "5 €",
+    "reservation": true
+  }
+]

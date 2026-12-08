@@ -1,0 +1,93 @@
+[
+  {
+    "id": "geants-jurassique",
+    "titre": "Les Géants du Jurassique",
+    "type": "permanente",
+    "lieu": "Grande galerie",
+    "debut": null,
+    "fin": null,
+    "resume": "Squelettes, empreintes et moulages : la grande galerie raconte 150 millions d'années en quarante pas.",
+    "description": "Sous la verrière de 1903, squelettes et moulages retracent l'histoire des grands reptiles, des premiers pas aux dernières extinctions. Une table tactile permet de manipuler des reproductions de fossiles.",
+    "details": [
+      "Durée de visite : 45 minutes environ.",
+      "Table tactile accessible en fauteuil."
+    ],
+    "image": {
+      "fichier": "expo-geants-jurassique.webp",
+      "alt": "Colonne vertébrale d'un grand reptile fossile, éclairée de côté"
+    }
+  },
+  {
+    "id": "forets-ici",
+    "titre": "Forêts d'ici",
+    "type": "permanente",
+    "lieu": "Salle 2",
+    "debut": null,
+    "fin": null,
+    "resume": "Chênes, champignons, chouettes et coléoptères : les forêts de la région au fil des saisons.",
+    "description": "Chênes, champignons, chouettes et coléoptères : une plongée dans les forêts de la région, au fil des saisons. Ambiance sonore enregistrée sur place.",
+    "details": [
+      "Durée de visite : 30 minutes environ.",
+      "Parcours sonore, casques non nécessaires."
+    ],
+    "image": {
+      "fichier": "expo-forets-ici.webp",
+      "alt": "Sous-bois stylisé avec des troncs, du feuillage et des champignons"
+    }
+  },
+  {
+    "id": "cabinet-curiosites",
+    "titre": "Le Cabinet des curiosités",
+    "type": "permanente",
+    "lieu": "Salle 3",
+    "debut": null,
+    "fin": null,
+    "resume": "Coquillages rares, animaux naturalisés et objets étranges, avec leurs vraies et leurs fausses histoires.",
+    "description": "Reconstitution d'un cabinet du XVIIIe siècle : coquillages rares, animaux naturalisés et objets étranges, avec leurs vraies et leurs fausses histoires.",
+    "details": [
+      "Durée de visite : 20 minutes environ.",
+      "Livret-jeu disponible à l'accueil."
+    ],
+    "image": {
+      "fichier": "expo-cabinet-curiosites.webp",
+      "alt": "Étagères garnies de coquillages et de bocaux"
+    }
+  },
+  {
+    "id": "plumes-riviere",
+    "titre": "Plumes de rivière",
+    "type": "temporaire",
+    "lieu": "Galerie haute",
+    "debut": "2026-12-02",
+    "fin": "2027-05-30",
+    "resume": "Hérons, martins-pêcheurs et bergeronnettes : les oiseaux de nos rivières comme vous ne les avez jamais écoutés.",
+    "description": "Une exposition à écouter autant qu'à regarder : chants, cris et battements d'ailes des oiseaux de nos rivières, enregistrés au fil d'une année.",
+    "details": [
+      "Casques audio fournis.",
+      "Livret-jeu pour les 7-12 ans."
+    ],
+    "image": {
+      "fichier": "expo-plumes-riviere.webp",
+      "alt": "Plumes posées au bord de l'eau, reflets de la rivière"
+    }
+  },
+  {
+    "id": "lumieres-sous-sol",
+    "titre": "Lumières du sous-sol",
+    "type": "temporaire",
+    "lieu": "Salle des minéraux",
+    "debut": "2026-10-14",
+    "fin": "2027-02-28",
+    "resume": "Deux cents minéraux fluorescents s'allument sous vos yeux, dans une salle plongée dans le noir.",
+    "description": "Deux cents minéraux fluorescents révèlent leurs couleurs cachées sous lumière ultraviolette. Un parcours dans le noir, accessible dès 6 ans.",
+    "details": [
+      "Durée de visite : 40 minutes environ.",
+      "Visite guidée le samedi à 15 h.",
+      "Déconseillé aux personnes photosensibles."
+    ],
+    "image": {
+      "fichier": "expo-lumieres-sous-sol.webp",
+      "alt": "Cristaux de minéraux fluorescents brillant dans l'obscurité"
+    }
+  }
+]

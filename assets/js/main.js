@@ -1,0 +1,7 @@
+// Point d'entrée JavaScript du site, chargé sur chaque page avec :
+// <script type="module" src="assets/js/main.js"></script>
+//
+// Importez ici un module par fonctionnalité, puis appelez sa fonction d'initialisation.
+// Exemple :
+// import { initBandeau } from "./bandeau.js";
+// initBandeau();
