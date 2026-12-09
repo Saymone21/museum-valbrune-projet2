@@ -151,3 +151,21 @@ Les règles complètes sont aux § 5 et § 9 du
 - [Documentation de Sass](https://sass-lang.com/documentation/)
 - [Documentation de Tailwind CSS](https://tailwindcss.com/docs)
 - [Documentation de TypeScript](https://www.typescriptlang.org/docs/)
+
+
+## Questions au client :
+
+=> R10 : Les messages d’erreur ne sont pas spécifiés dans la charte graphique, quel style il faudrait leur donner alors ?
+  L> Personne ne parle de style, on parle de charte éditoriale, pas graphique 😉 Voici les messages "Ce champ est obligatoire." "Saisissez une adresse e-mail valide, par exemple nom@domaine.fr" "Votre message dépasse la longueur autorisée." "Merci d'accepter l'utilisation de vos données pour envoyer le formulaire."
+=> R11 : Quelle est la longueur max du message dans le formulaire ?
+  L> 800
+=> R12 : Ordre d’affichage des expos temporaires : c’est-à-dire ?
+  L> Celle qui se termine le plus tôt en premier
+=> R13 : Le filtre de l’agenda se souvient de si l’utilisateur veut voir des expos temporaires, permanentes ou toutes, c’est bien ça ? Ou il y a d’autres infos à retenir ?
+  L> C'est la page qui doit se souvenir, la question devrait être technique, pas sur les données (=> sessionStorage)
+=> R14 : Les versions stables des outils sont les versions sans aucune monter de version ou avec des correctifs mineurs (^ ou version exacte) ?
+  L> Pour les outils : la dernière version stable 🙂
+
+## Utilisation IA :
+
+F1 : utilisation de Gemini pour aide avec addEventListener et sessionStorage
