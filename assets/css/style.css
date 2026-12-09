@@ -279,6 +279,10 @@ nav.menu:has(.navbar-collapse.show), nav.menu:has(.navbar-collapse.collapsing) {
 
 /* Page Index */
 
+.bandeauInfo {
+  display: flex;
+}
+
 .bandeauPrincipal {
   display: flex;
   background-image: url(../img/hero-grande-galerie.webp);
