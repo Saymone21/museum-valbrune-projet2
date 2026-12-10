@@ -9,3 +9,4 @@
 import {initBandeau} from "./bandeau.js";
 initBandeau();
 import {initOuverture} from "./ouverture.js";
+initOuverture();

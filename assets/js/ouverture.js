@@ -19,20 +19,70 @@ lundi 14 décembre 2026, 11 h 00 => Fermé aujourd'hui, réouverture demain à 1
 vendredi 25 décembre 2026, 11 h 00 => Fermé aujourd'hui, réouverture demain à 10 h
 jeudi 31 décembre 2026, 20 h 00 => Fermé, réouverture samedi à 10 h*/
 
-
-async function obtenirHoraires() {
-    let horaires = await fetch('../data/horaires.json');
-    console.log(horaires);
-
-}
-
-
-export function initOuverture() {
 let texteOuverture = document.querySelector("#texteOuverture");
 let imageOuverture = document.querySelector("#imageOuverture");
 
+export async function initOuverture() {
+    const horaires = await obtenirHoraires();
+    let date = new Date("2026-12-08T17:30");
+    etatOuverture(date, horaires);
+    refreshDate();
+    setInterval(refreshDate,60*1000);
 }
 
-function etatOuverture(date, horaires) {
 
+async function obtenirHoraires() {
+    let reponse = await fetch('../assets/data/horaires.json')
+    let donnesHoraires = await reponse.json();
+    console.log(donnesHoraires);
+    return donnesHoraires;
+}
+
+
+function etatOuverture(date, horaires) {
+    let jourConcerne = horaires.semaine[date.getDay()];
+        console.log(jourConcerne)    
+    let ouverture = jourConcerne.ouverture;
+    let fermeture = jourConcerne.fermeture;
+    if (ouverture === null) {
+        return "Fermé, réouverture "+ "prochainJourOuverture" + " à " + "prochaineHeureOuverture";
+    } else {
+    /* convertie l'heure actuelle en minutes */
+    let minutesActuelles = date.getHours()*60 + date.getMinutes();
+    /* convertie les données d'ouverture et de fermeture reçue en nombre */
+    let [heureOuverture, minuteOuverture] = ouverture.split(":").map(Number);
+    let [heureFermeture, minuteFermeture] = fermeture.split(":").map(Number);
+        console.log(minutesActuelles, heureOuverture, heureFermeture);
+    /* convertie l'heure d'ouverture/de fermeture en minutes */
+    let minutesOuverture = heureOuverture*60 + minuteOuverture ;
+    let minutesFermeture = heureFermeture*60 + minuteFermeture ;
+    /* Horaire pour la dernière entrée */
+    let minuteDerniereEntree = minutesFermeture - horaires.derniereEntreeMinutes ;
+    let heureLimite = Math.floor(minuteDerniereEntree / 60);
+    let minuteLimite = minuteDerniereEntree % 60;
+    if (minutesActuelles < minutesOuverture) {
+        return "Ouvre aujourd'hui à "+ heureOuverture + " h" ;
+    } else if (minutesActuelles < minuteDerniereEntree) {
+        return "Ouvert jusqu'à "+ heureFermeture +" h (dernière entrée " + heureLimite + " h " + minuteLimite + ")";
+    } else if (minutesActuelles < minutesFermeture) {
+        return "Dernière entrée passée, fermeture à " + heureFermeture + " h";
+    } else if (minutesActuelles >= minutesFermeture) {
+        return "Fermé, réouverture " + "jourReouverture" + " à " + "heureReouverture";
+    }
+}
+
+
+}
+
+function refreshDate() {
+    /* change le texte en fct du retour de etatOuverture */
+    let texte = etatOuverture(date, horaires);
+    texteOuverture.textContent = texte;
+    /* change le bouton en fct du retour de etatOuverture */
+    if (texte.startsWith("Ouvert jusqu'à")) {
+    imageOuverture.src = "assets/icones/ouverture-bouton-vert.webp";
+    } else if (texte.startsWith("Dernière entrée passée") || texte.startsWith("Ouvre aujourd'hui à")) {
+    imageOuverture.src = "assets/icones/ouverture-bouton-orange.webp"; 
+    } else {
+    imageOuverture.src = "assets/icones/ouverture-bouton-rouge.webp";}
 }
