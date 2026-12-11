@@ -19,16 +19,18 @@ lundi 14 décembre 2026, 11 h 00 => Fermé aujourd'hui, réouverture demain à 1
 vendredi 25 décembre 2026, 11 h 00 => Fermé aujourd'hui, réouverture demain à 10 h
 jeudi 31 décembre 2026, 20 h 00 => Fermé, réouverture samedi à 10 h*/
 
-let texteOuverture = document.querySelector("#texteOuverture");
-let imageOuverture = document.querySelector("#imageOuverture");
+
 
 export async function initOuverture() {
     const horaires = await obtenirHoraires();
-    let date = new Date("2026-12-08T17:30");
-    etatOuverture(date, horaires);
-    refreshDate();
-    setInterval(refreshDate,60*1000);
+    function actualiserDate(){
+        let date = new Date();  
+        console.log("Actualisation :", date.toLocaleTimeString());
+        affichageDate(date, horaires);
 }
+    actualiserDate();
+    setInterval(actualiserDate,5*1000);
+ }
 
 
 async function obtenirHoraires() {
@@ -40,16 +42,25 @@ async function obtenirHoraires() {
 
 
 function etatOuverture(date, horaires) {
+    /* Date actuelle sous forme "MM-JJ" */
+    let mois = String((date.getMonth()+1)).padStart(2, "0");
+    let jour = String(date.getDate()).padStart(2, "0");
+    let dateActuelle = mois + "-" + jour;
+        console.log(dateActuelle);
+    /* Lecture des données du jour actuel */
     let jourConcerne = horaires.semaine[date.getDay()];
         console.log(jourConcerne)    
     let ouverture = jourConcerne.ouverture;
     let fermeture = jourConcerne.fermeture;
-    if (ouverture === null) {
-        return "Fermé, réouverture "+ "prochainJourOuverture" + " à " + "prochaineHeureOuverture";
+    let estFermetureAnnuelle = horaires.fermeturesAnnuelles.includes(dateActuelle) ;
+
+    if (ouverture === null || estFermetureAnnuelle) {
+        const reouverture = prochaineOuverture(date, horaires);
+        return "Fermé aujourd'hui, réouverture "+ reouverture.jourReouverture + " à " + reouverture.heureReouverture +" h";
     } else {
     /* convertie l'heure actuelle en minutes */
     let minutesActuelles = date.getHours()*60 + date.getMinutes();
-    /* convertie les données d'ouverture et de fermeture reçue en nombre */
+    /* convertie les données d'ouverture et de fermeture reçue en nombre stockés dans des variables*/
     let [heureOuverture, minuteOuverture] = ouverture.split(":").map(Number);
     let [heureFermeture, minuteFermeture] = fermeture.split(":").map(Number);
         console.log(minutesActuelles, heureOuverture, heureFermeture);
@@ -66,15 +77,52 @@ function etatOuverture(date, horaires) {
         return "Ouvert jusqu'à "+ heureFermeture +" h (dernière entrée " + heureLimite + " h " + minuteLimite + ")";
     } else if (minutesActuelles < minutesFermeture) {
         return "Dernière entrée passée, fermeture à " + heureFermeture + " h";
-    } else if (minutesActuelles >= minutesFermeture) {
-        return "Fermé, réouverture " + "jourReouverture" + " à " + "heureReouverture";
+    } else {
+        const reouverture = prochaineOuverture(date, horaires);
+        return "Fermé, réouverture " + reouverture.jourReouverture + " à " + reouverture.heureReouverture +" h";
+        }
     }
 }
 
+function prochaineOuverture (date, horaires) {
+    /* On avance au jour d'après */
+    let dateProchaine = new Date(date);
+    dateProchaine.setDate(dateProchaine.getDate()+1);
+    let horairesDateProchaine = horaires.semaine[dateProchaine.getDay()];
+    let moisProchain = String((dateProchaine.getMonth()+1)).padStart(2, "0");
+    let jourProchain = String(dateProchaine.getDate()).padStart(2, "0");
+    /* Date prochaine au format MM-JJ */
+    let dateProchaineFormat = moisProchain + "-" + jourProchain
+    let estFermetureAnnuelle = horaires.fermeturesAnnuelles.includes(dateProchaineFormat)
+        console.log(dateProchaine, dateProchaineFormat, horairesDateProchaine, estFermetureAnnuelle);
+    /* Compteur de jour pour l'affichage de "demain" ou non */
+    let joursAvantReouverture = 1;
 
+    while (horairesDateProchaine.ouverture === null || estFermetureAnnuelle) {
+        dateProchaine.setDate(dateProchaine.getDate()+1);
+        horairesDateProchaine = horaires.semaine[dateProchaine.getDay()];
+        moisProchain = String((dateProchaine.getMonth()+1)).padStart(2, "0");
+        jourProchain = String(dateProchaine.getDate()).padStart(2, "0");
+        dateProchaineFormat = moisProchain + "-" + jourProchain;
+        estFermetureAnnuelle = horaires.fermeturesAnnuelles.includes(dateProchaineFormat) ;
+        joursAvantReouverture++ ;
+  } 
+  console.log(horairesDateProchaine)
+  let jourReouverture = horairesDateProchaine.jour;
+  const [heureReouverture, minuteReouverture] = horairesDateProchaine.ouverture.split(":")
+  if (joursAvantReouverture === 1) {
+    jourReouverture = "demain";
+  }
+  return {
+    jourReouverture,
+    heureReouverture,
+    minuteReouverture,
+  };
 }
 
-function refreshDate() {
+function affichageDate(date, horaires) {
+    let texteOuverture = document.querySelector("#texteOuverture");
+    let imageOuverture = document.querySelector("#imageOuverture");
     /* change le texte en fct du retour de etatOuverture */
     let texte = etatOuverture(date, horaires);
     texteOuverture.textContent = texte;
@@ -86,3 +134,4 @@ function refreshDate() {
     } else {
     imageOuverture.src = "assets/icones/ouverture-bouton-rouge.webp";}
 }
+

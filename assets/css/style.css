@@ -498,6 +498,10 @@ nav.menu:has(.navbar-collapse.show), nav.menu:has(.navbar-collapse.collapsing) {
   padding: 0px 30px;
 }
 
+.statusMuseum img{
+  max-height: 50px;
+}
+
 table {
   width: 100%;
 }
