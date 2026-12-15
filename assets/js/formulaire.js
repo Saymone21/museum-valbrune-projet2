@@ -1,14 +1,28 @@
-/* F3 · Validation du formulaire de contact (Contact)
-Le formulaire est validé en JavaScript avant l'envoi (simulé) : champs obligatoires, format de l'e-mail,
-longueur du message, consentement.
-• Attribut novalidate sur le formulaire : c'est votre JavaScript qui valide.
-• Un message d'erreur sous chaque champ fautif, relié au champ (aria-describedby), et ariainvalid="true".
-• À l'envoi, le focus va sur le premier champ en erreur.
-• Formulaire valide : il est vidé et le message de remerciement s'affiche dans une région de statut.
-• Messages d'erreur conformes à la remarque R10. */
-
+import { estNonVide } from "./validation.js";
 
 export function envoiFormulaire() {
-let bouton = document.querySelector("#boutonEnvoyer");
-bouton.addEventListener("click", verificationErreur());
+    const formulaire = document.querySelector("#formulaireContact")
+    if (formulaire === null) {
+        return ;
+    } 
+    formulaire.addEventListener("submit", verificationErreur)
+}
+
+function verificationErreur(evenementSoumission){
+    /* Empeche l'envoi automatique du formulaire */
+    evenementSoumission.preventDefault();
+    /* On va chercher les valeurs du questionnaires dans l'objet envoyé evenementSoumission */
+    const formulaire = evenementSoumission.currentTarget ;
+    const champNom = formulaire.querySelector("#nom");
+    const valeurNom = champNom.value;
+    console.log("Soumission du formulaire détectée");
+    /* On vérifie si le champ Nom est vide */
+    const nomNonVide = estNonVide(valeurNom);
+    console.log(nomNonVide);
+    /* On vérifie si le champ email est vide */
+    const champEmail = formulaire.querySelector("#email");
+    const valeurEmail = champEmail.value;
+    const emailNonVide = estNonVide(valeurEmail);
+    console.log(emailNonVide);
+
 }

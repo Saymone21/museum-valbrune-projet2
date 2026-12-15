@@ -1,15 +1,19 @@
 
 export async function initOuverture() {
+    const statutOuverture = document.querySelector("#ouverture");
+    if (statutOuverture === null) {
+    return ;
+    } else {
     const horaires = await obtenirHoraires();
     function actualiserDate(){
         let date = new Date();  
         console.log("Actualisation :", date.toLocaleTimeString());
         affichageDate(date, horaires);
-}
+        }
     actualiserDate();
     setInterval(actualiserDate,60*1000);
- }
-
+    }
+}
 
 async function obtenirHoraires() {
     let reponse = await fetch('assets/data/horaires.json')
