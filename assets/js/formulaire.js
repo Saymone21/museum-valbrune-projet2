@@ -1,4 +1,4 @@
-import { estNonVide } from "./validation.js";
+import { estNonVide, emailEstValide, estLongueurValide } from "./validation.js";
 
 export function envoiFormulaire() {
     const formulaire = document.querySelector("#formulaireContact")
@@ -24,5 +24,16 @@ function verificationErreur(evenementSoumission){
     const valeurEmail = champEmail.value;
     const emailNonVide = estNonVide(valeurEmail);
     console.log(emailNonVide);
-
+    /* On vérifie qu'il possède une écriture valide */
+    const emailFormatValide = emailEstValide(valeurEmail);
+    console.log(emailFormatValide);
+    /* On vérifie si le champ message est vide */
+    const champMessage = formulaire.querySelector("#message");
+    const valeurMessage = champMessage.value;
+    const messageNonVide = estNonVide(valeurMessage);
+    console.log(messageNonVide);
+    /* On vérifie si le champ message dépasse la limite de caratère ou non */
+    const longueurMaxMessage = 800;
+    const messageLongueurValide = estLongueurValide(valeurMessage,longueurMaxMessage);
+    console.log(messageLongueurValide);
 }
