@@ -6,7 +6,18 @@ export function envoiFormulaire() {
     if (formulaire === null) {
         return ;
     } 
-    formulaire.addEventListener("submit", verificationErreur)
+    formulaire.addEventListener("submit", verificationErreur);
+}
+
+function supprimerErreurs(formulaire){
+    const messagesErreur = formulaire.querySelectorAll(".message-erreur");
+    messagesErreur.forEach(function suppression(messageErreur){
+        messageErreur.remove();
+    })
+    const champsInvalides = formulaire.querySelectorAll('[aria-invalid="true"]');
+    champsInvalides.forEach(function supressionAriaInvalid(champInvalide) {
+        champInvalide.removeAttribute('aria-invalid');
+    }) 
 }
 
 function verificationErreur(evenementSoumission){
@@ -17,6 +28,8 @@ function verificationErreur(evenementSoumission){
     const champNom = formulaire.querySelector("#nom");
     const valeurNom = champNom.value;
     console.log("Soumission du formulaire détectée");
+    /* On supprime les anciens messages d'erreur */
+    supprimerErreurs(formulaire);
     /* On vérifie si le champ Nom est vide */
     const nomNonVide = estNonVide(valeurNom);
     console.log(nomNonVide);
@@ -40,38 +53,40 @@ function verificationErreur(evenementSoumission){
     const caseConsentement = formulaire.querySelector("#caseAccepter");
     const consentementValide = caseConsentement.checked;
     console.log(consentementValide);
-    /* Création du paragraphe d'erreur en cas de champ vide */
-    const paragrapheErreur = document.createElement("p");
-    paragrapheErreur.textContent = "Ce champ est obligatoire." ;
-    paragrapheErreur.classList.add("message-erreur");
-
+    /* On vérifie le champ Nom */
     if (!nomNonVide) {
-       afficherErreur(champNom,"Ce champ est obligatoire.")
+       afficherErreur(champNom,"Ce champ est obligatoire.");
     }
-
+    /* On vérifie le champ Email */
     if (!emailNonVide) {
-        champEmail.after(paragrapheErreur);
+        afficherErreur(champEmail, "Ce champ est obligatoire.");
     } else if (!emailFormatValide) {
-        paragrapheErreur.textContent = "Saisissez une adresse e-mail valide, par exemple nom@domaine.fr"
-        champEmail.after(paragrapheErreur);
+        afficherErreur(champEmail, "Saisissez une adresse e-mail valide, par exemple nom@domaine.fr");
     }
-
+    /* On vérifie le champ Message */
     if (!messageNonVide){
-        champMessage.after(paragrapheErreur);
+       afficherErreur(champMessage,"Ce champ est obligatoire.");
     } else if (!messageLongueurValide) {
-        paragrapheErreur.textContent = "Votre message dépasse la longueur autorisée.";
-        champMessage.after(paragrapheErreur);
+        afficherErreur(champMessage,"Votre message dépasse la longueur autorisée.");
     }
-
+    /* On vérifie le champ consentement */
     if (!consentementValide) {
-        paragrapheErreur.textContent = "Merci d'accepter l'utilisation de vos données pour envoyer le formulaire.";
-        caseConsentement.after(paragrapheErreur);
+        afficherErreur(caseConsentement,"Merci d'accepter l'utilisation de vos données pour envoyer le formulaire.");
     }
 }
 
+/* Fonction pour la création du paragraphe d'erreur */
 function afficherErreur(champErreur, messageErreur) {
     const paragrapheErreur = document.createElement("p");
     paragrapheErreur.textContent = messageErreur ;
     paragrapheErreur.classList.add("message-erreur");
-    champErreur.after(messageErreur);
+    champErreur.after(paragrapheErreur);
+    champErreur.setAttribute("aria-invalid","true");
+    const champErreurId = champErreur.id;
+    const identifiantErreur = "erreur-" + champErreurId;
+    paragrapheErreur.id = identifiantErreur;
+    const descriptionExistante = champErreur.getAttribute("aria-describedby");
+    if (descriptionExistante === null || descriptionExistante.trim().length === 0) {
+        champErreur.setAttribute("aria-describedby", identifiantErreur);
+    } else {champErreur.setAttribute("aria-describedby", descriptionExistante + " " + identifiantErreur);}
 }
