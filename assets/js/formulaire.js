@@ -101,23 +101,20 @@ function verificationErreur(evenementSoumission){
     /* On vérifie si la case de consentement est cochée*/
     const caseConsentement = formulaire.querySelector("#caseAccepter");
     const consentementValide = caseConsentement.checked;
-    /* On vérifie le champ Nom */
+    /* On affiche une erreur si les fonctions de vérification retournent "false" pour les differents champ */
     if (!nomNonVide) {
        afficherErreur(champNom,"Ce champ est obligatoire.");
     }
-    /* On vérifie le champ Email */
     if (!emailNonVide) {
         afficherErreur(champEmail, "Ce champ est obligatoire.");
     } else if (!emailFormatValide) {
         afficherErreur(champEmail, "Saisissez une adresse e-mail valide, par exemple nom@domaine.fr");
     }
-    /* On vérifie le champ Message */
     if (!messageNonVide){
        afficherErreur(champMessage,"Ce champ est obligatoire.");
     } else if (!messageLongueurValide) {
         afficherErreur(champMessage,"Votre message dépasse la longueur autorisée.");
     }
-    /* On vérifie le champ consentement */
     if (!consentementValide) {
         afficherErreur(caseConsentement,"Merci d'accepter l'utilisation de vos données pour envoyer le formulaire.");
     }
@@ -127,7 +124,7 @@ function verificationErreur(evenementSoumission){
         premierChampInvalide.focus();
     } else {
         formulaire.reset();
-        paragrapheFormulaireValide.textContent = "Merci, votre message a bien été préparé. Ce site d’exercice ne l’envoie à personne." ;
+        paragrapheFormulaireValide.textContent = "Merci, votre message a bien été préparé. Ce site d'exercice ne l'envoie à personne." ;
         paragrapheFormulaireValide.scrollIntoView();
     }
 }
@@ -137,7 +134,13 @@ function afficherErreur(champErreur, messageErreur) {
     const paragrapheErreur = document.createElement("p");
     paragrapheErreur.textContent = messageErreur ;
     paragrapheErreur.classList.add("message-erreur");
-    champErreur.after(paragrapheErreur);
+    if (champErreur.id === "caseAccepter") {
+        const conteneurCaseConsentement = champErreur.parentElement;
+        conteneurCaseConsentement.after(paragrapheErreur);
+    } else {
+            champErreur.after(paragrapheErreur);
+
+    }
     /* On lui donne l'attribut aria-invalide = true */
     champErreur.setAttribute("aria-invalid","true");
     /* On lui donne un id d'erreur pour le lier à une description correspondante */

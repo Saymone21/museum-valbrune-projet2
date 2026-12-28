@@ -598,6 +598,49 @@ tr:last-child>td {
   margin-bottom: 5px;
 }
 
+#caseAccepter {
+  align-self: center;
+}
+
+/* Si erreurs dans le formulaire */
+
+.message-erreur {
+  display: inline-block;
+  color: var(--mv-encre);
+  font-weight: bold;
+  padding-top: 5px;
+}
+.message-erreur::before {
+  content: "\26A0\FE0E";
+  margin-right: 10px;
+}
+
+[aria-invalid="true"] {
+  outline: 2px solid var(--mv-encre);
+}
+
+[aria-invalid="true"]:focus {
+  border: 2px solid var(--mv-encre);
+  outline: 2px dashed var(--mv-encre);
+  outline-offset: 4px;
+}
+
+#formulaire-valide:empty {
+    padding: 0;
+    border: none;
+    margin: 0;
+}
+
+#formulaire-valide {
+  display: inline-block;
+  background-color: var(--mv-craie);
+  border: 2px solid var(--mv-encre);
+  border-radius: 5px;
+  padding: 10px;
+  width: 100%;
+}
+
+
 .nousTrouver {
   background-color: var(--mv-craie);
   border-radius: 10px;
