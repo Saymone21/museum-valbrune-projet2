@@ -602,7 +602,7 @@ tr:last-child>td {
   align-self: center;
 }
 
-/* Si erreurs dans le formulaire */
+/* Etats dans le formulaire */
 
 .message-erreur {
   display: inline-block;
@@ -623,6 +623,11 @@ tr:last-child>td {
   border: 2px solid var(--mv-encre);
   outline: 2px dashed var(--mv-encre);
   outline-offset: 4px;
+}
+
+.avertissement-message {
+  font-weight: bold;
+  color: var(--mv-encre);
 }
 
 #formulaire-valide:empty {

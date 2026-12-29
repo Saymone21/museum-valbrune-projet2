@@ -2,19 +2,42 @@ import { estNonVide, emailEstValide, estLongueurValide } from "./validation.js";
 const longueurMaxMessage = 800;
 
 export function envoiFormulaire() {
-    const formulaire = document.querySelector("#formulaireContact")
+    const formulaire = document.querySelector("#formulaireContact");
     if (formulaire === null) {
         return ;
     } 
     formulaire.addEventListener("submit", verificationErreur);
+    /* Pour effacer les messages d'erreur à la correction par l'utilisateur: */
     const champNom = formulaire.querySelector("#nom"); 
     champNom.addEventListener("input", verificationCorrection);
     const champEmail = formulaire.querySelector("#email");
     champEmail.addEventListener("input", verificationCorrection);
     const champMessage = formulaire.querySelector("#message");
+    champMessage.maxLength = longueurMaxMessage;
+    const paragrapheCompteur = formulaire.querySelector("#limite-message");
     champMessage.addEventListener("input", verificationCorrection);
+    /* Initialisation du compteur de caratères dans le champ Message */
+    const paragrapheAccessibiliteMessage = formulaire.querySelector("#limite-message-accessibilite")
+    compteurCaractere(champMessage, paragrapheCompteur, paragrapheAccessibiliteMessage);
+    /* Comptage du nb de caratères à la saisie dans le champ Message */
+    champMessage.addEventListener("input", () => compteurCaractere(champMessage, paragrapheCompteur, paragrapheAccessibiliteMessage));
     const champConsentement = formulaire.querySelector("#caseAccepter");
     champConsentement.addEventListener("change", verificationCorrection);
+}
+
+function compteurCaractere (champMessage, paragrapheCompteur, paragrapheAccessibiliteMessage){
+    const message = champMessage.value;
+    const caracteresMessage = message.length;
+    paragrapheCompteur.textContent = `${caracteresMessage} / ${longueurMaxMessage} caractères` ;
+    const caracteresRestants = longueurMaxMessage - caracteresMessage;
+    const limiteDejaFranchie = paragrapheCompteur.classList.contains("avertissement-message");
+    const limiteFranchie = caracteresRestants < 50 ;
+    paragrapheCompteur.classList.toggle("avertissement-message", limiteFranchie);
+    if (!limiteDejaFranchie && limiteFranchie) {
+        paragrapheAccessibiliteMessage.textContent = "Il vous reste moins de 50 caractères disponibles.";
+    } else if (limiteDejaFranchie && !limiteFranchie) {
+        paragrapheAccessibiliteMessage.textContent = "";
+    }
 }
 
 function verificationCorrection (evenementCorrection){
@@ -124,8 +147,11 @@ function verificationErreur(evenementSoumission){
         premierChampInvalide.focus();
     } else {
         formulaire.reset();
+        const paragrapheCompteur = formulaire.querySelector("#limite-message");
+        const paragrapheAccessibiliteMessage = formulaire.querySelector("#limite-message-accessibilite");
+        compteurCaractere(champMessage,paragrapheCompteur, paragrapheAccessibiliteMessage);
         paragrapheFormulaireValide.textContent = "Merci, votre message a bien été préparé. Ce site d'exercice ne l'envoie à personne." ;
-        paragrapheFormulaireValide.scrollIntoView();
+        paragrapheFormulaireValide.scrollIntoView(); 
     }
 }
 
